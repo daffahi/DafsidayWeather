@@ -6,14 +6,16 @@
 
         public Guid LocationId { get; set; }
 
-        public double TemperatureCelcius { get; set; }
+        public DateTime ObservedAt { get; set; }
 
-        public int Humidity { get; set; }
+        public double TemperatureC { get; set; }
+
+        public double TemperatureF { get; set; }
+
+        public int HumidityPercent { get; set; }
 
         public double WindSpeedKmh { get; set; }
 
         public string Condition { get; set; } = string.Empty;
-
-        public DateTime RecordAt { get; set; }
     }
 }

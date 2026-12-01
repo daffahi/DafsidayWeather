@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="DafsidayWeather.Api/DafsidayWeather.Api.csproj" />
+    <Project Path="DafsidayWeather.Web/DafsidayWeather.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="DafsidayWeather.Api.Tests/DafsidayWeather.Api.Tests.csproj" />
+  </Folder>
+</Solution>

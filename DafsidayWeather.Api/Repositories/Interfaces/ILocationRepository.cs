@@ -1,6 +1,6 @@
 ﻿using DafsidayWeather.Api.Models;
 
-namespace DafsidayWeather.Api.Interfaces
+namespace DafsidayWeather.Api.Repositories.Interfaces
 {
     public interface ILocationRepository
     {
@@ -8,7 +8,7 @@ namespace DafsidayWeather.Api.Interfaces
 
         Task<Location?> GetByIdAsync(Guid id);
 
-        Task<bool> ExistsAsync(Guid id);
+        Task<bool> ExistsAsync(string name, string country);
 
         Task<Location> AddAsync(Location location);
 

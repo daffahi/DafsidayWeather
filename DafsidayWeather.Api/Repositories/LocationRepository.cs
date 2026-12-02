@@ -1,6 +1,6 @@
 ﻿using DafsidayWeather.Api.Data;
-using DafsidayWeather.Api.Interfaces;
 using DafsidayWeather.Api.Models;
+using DafsidayWeather.Api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace DafsidayWeather.Api.Repositories

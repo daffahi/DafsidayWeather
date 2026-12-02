@@ -11,8 +11,6 @@ builder.WebHost.ConfigureKestrel(options =>
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddDatabase(builder.Configuration);
-builder.Services.AddApplicationServices();
 builder.Services.AddRateLimiting(builder.Configuration);
 
 var app = builder.Build();

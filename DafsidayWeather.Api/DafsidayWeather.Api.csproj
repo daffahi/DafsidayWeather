@@ -21,7 +21,6 @@
     <Folder Include="Middleware\" />
     <Folder Include="Configuration\" />
     <Folder Include="Extensions\" />
-    <Folder Include="Services\Interfaces\" />
   </ItemGroup>
 
 </Project>

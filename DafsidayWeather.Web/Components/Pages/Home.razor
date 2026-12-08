@@ -1,3 +1,26 @@
 ﻿@page "/"
+@using DafsidayWeather.Web.Services
+@using DafsidayWeather.Web.Services.Interfaces
+@inject IWeatherApiClient WeatherApi
 
-<h1 class="p-8 text-3xl font-bold text-sky-600">Tailwind OK</h1>
+<p class="p-8 text-2xl font-bold text-sky-600">@_message</p>
+
+@code {
+    private string _message = "Loading...";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var cities = await WeatherApi.SearchCitiesAsync("Medan");
+
+            _message = cities.Count > 0
+                ? $"{cities[0].Name}, {cities[0].Country}"
+                : "No result";
+        }
+        catch (WeatherApiException ex)
+        {
+            _message = ex.Message;
+        }
+    }
+}

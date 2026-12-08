@@ -1,15 +1,13 @@
 @host = https://localhost:7034
 
-POST {{host}}/api/locations
-Content-Type: application/json
+### Cari kota
+GET {{host}}/api/weather/search?query=Medan
 
-{
-  "name": "Medan",
-  "country": "Indonesia",
-  "latitude": 3.5952,
-  "longitude": 98.6722
-}
+### Cuaca Medan
+GET {{host}}/api/weather/forecast?latitude=3.59&longitude=98.67
 
-###
+### Harus 400: latitude di luar rentang
+GET {{host}}/api/weather/forecast?latitude=999&longitude=98.67
 
-GET {{host}}/api/locations
+### Harus 400: query terlalu pendek
+GET {{host}}/api/weather/search?query=a

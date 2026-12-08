@@ -11,6 +11,7 @@ builder.WebHost.ConfigureKestrel(options =>
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddWeatherServices(builder.Configuration);
 builder.Services.AddRateLimiting(builder.Configuration);
 
 var app = builder.Build();

@@ -24,9 +24,11 @@ namespace DafsidayWeather.Api.Middleware
             {
                 await WriteProblemAsync(context, StatusCodes.Status404NotFound, "Not Found", ex.Message);
             }
-            catch (ConflictException ex)
+            catch (ExternalServiceException ex)
             {
-                await WriteProblemAsync(context, StatusCodes.Status409Conflict, "Conflict", ex.Message);
+                _logger.LogWarning(ex, "Weather provider error on {Path}", context.Request.Path);
+
+                await WriteProblemAsync(context, StatusCodes.Status502BadGateway, "Bad Gateway", ex.Message);
             }
             catch (Exception ex)
             {

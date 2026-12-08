@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
@@ -11,9 +11,17 @@
 		<Folder Include="Components\Shared\" />
 	</ItemGroup>
 
-	<Target Name="TailwindBuild" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+	<Target Name="BuildFrontendAssets" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
 		<Exec Command="npm install" Condition="!Exists('node_modules')" WorkingDirectory="$(MSBuildProjectDirectory)" />
 		<Exec Command="npm run css:build" WorkingDirectory="$(MSBuildProjectDirectory)" />
+
+		<ItemGroup>
+			<FontAwesomeCss Include="node_modules/%40fortawesome/fontawesome-free/css/all.min.css" />
+			<FontAwesomeFonts Include="node_modules/%40fortawesome/fontawesome-free/webfonts/*.*" />
+		</ItemGroup>
+
+		<Copy SourceFiles="@(FontAwesomeCss)" DestinationFolder="wwwroot/lib/fontawesome/css" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(FontAwesomeFonts)" DestinationFolder="wwwroot/lib/fontawesome/webfonts" SkipUnchangedFiles="true" />
 	</Target>
 
 </Project>

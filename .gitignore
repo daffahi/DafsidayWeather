@@ -503,6 +503,9 @@ appsettings.Local.json
 # Tailwind generated output (source: Styles/input.css)
 **/wwwroot/css/tailwind.css
 
+# Font Awesome copied from node_modules at build time
+**/wwwroot/lib/fontawesome/
+
 # Local database files
 *.db
 *.sqlite

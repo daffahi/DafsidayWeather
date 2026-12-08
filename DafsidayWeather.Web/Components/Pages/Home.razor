@@ -1,26 +1,106 @@
 ﻿@page "/"
-@using DafsidayWeather.Web.Services
-@using DafsidayWeather.Web.Services.Interfaces
+@using System.Globalization
 @inject IWeatherApiClient WeatherApi
 
-<p class="p-8 text-2xl font-bold text-sky-600">@_message</p>
+<PageTitle>DafsidayWeather</PageTitle>
+
+<section class="text-center">
+    <h1 class="text-3xl font-bold text-slate-900 sm:text-4xl">Check the weather anywhere</h1>
+    <p class="mt-2 text-slate-600">Search for a city to see current conditions and a 7-day forecast.</p>
+
+    <form method="get" action="/" class="mx-auto mt-6 flex max-w-xl gap-2">
+        <input type="text"
+               name="q"
+               value="@Query"
+               required
+               minlength="2"
+               maxlength="100"
+               placeholder="Search a city, e.g. Jakarta"
+               class="w-full rounded-xl border border-sky-200 bg-white px-4 py-3 shadow-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200" />
+        <button type="submit"
+                class="rounded-xl bg-sky-600 px-6 py-3 font-semibold text-white shadow-sm hover:bg-sky-700">
+            Search
+        </button>
+    </form>
+</section>
+
+@if (_errorMessage is not null)
+{
+    <p class="mt-8 rounded-lg bg-red-50 p-4 text-center text-red-700">@_errorMessage</p>
+}
+else if (_results is not null)
+{
+    if (_results.Count == 0)
+    {
+        <p class="mt-8 text-center text-slate-600">No cities found for "@Query".</p>
+    }
+    else
+    {
+        <ul class="mx-auto mt-8 max-w-xl space-y-2">
+            @foreach (var city in _results)
+            {
+                <li>
+                    <a href="@BuildWeatherUrl(city)"
+                       class="flex items-center justify-between rounded-xl bg-white p-4 shadow-sm ring-1 ring-sky-100 transition hover:ring-sky-400">
+                        <span class="font-semibold">@city.Name</span>
+                        <span class="text-sm text-slate-500">@FormatPlace(city)</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+}
 
 @code {
-    private string _message = "Loading...";
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Query { get; set; }
 
-    protected override async Task OnInitializedAsync()
+    private List<CitySearchResult>? _results;
+    private string? _errorMessage;
+
+    protected override async Task OnParametersSetAsync()
     {
+        _results = null;
+        _errorMessage = null;
+
+        var query = Query?.Trim();
+
+        if (string.IsNullOrEmpty(query))
+        {
+            return;
+        }
+
+        if (query.Length < 2 || query.Length > 100)
+        {
+            _errorMessage = "Please enter between 2 and 100 characters.";
+            return;
+        }
+
         try
         {
-            var cities = await WeatherApi.SearchCitiesAsync("Medan");
-
-            _message = cities.Count > 0
-                ? $"{cities[0].Name}, {cities[0].Country}"
-                : "No result";
+            _results = await WeatherApi.SearchCitiesAsync(query);
         }
         catch (WeatherApiException ex)
         {
-            _message = ex.Message;
+            _errorMessage = ex.Message;
         }
+    }
+
+    private static string BuildWeatherUrl(CitySearchResult city)
+    {
+        // InvariantCulture wajib supaya koordinat memakai titik, bukan koma
+        var lat = city.Latitude.ToString("F4", CultureInfo.InvariantCulture);
+        var lon = city.Longitude.ToString("F4", CultureInfo.InvariantCulture);
+        var name = Uri.EscapeDataString(city.Name);
+        var country = Uri.EscapeDataString(city.Country);
+
+        return $"/weather?lat={lat}&lon={lon}&name={name}&country={country}";
+    }
+
+    private static string FormatPlace(CitySearchResult city)
+    {
+        return string.IsNullOrWhiteSpace(city.Region)
+            ? city.Country
+            : $"{city.Region}, {city.Country}";
     }
 }
